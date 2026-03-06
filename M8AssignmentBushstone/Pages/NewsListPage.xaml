@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="M8AssignmentBushstone.Pages.NewsListPage"
+             NavigationPage.HasNavigationBar="True">
+
+        <CollectionView
+                    Margin="5"
+                    x:Name="CvNewsInCategory"
+                    SelectionMode="Single"
+                    SelectionChanged="CvNewsInCategory_SelectionChanged">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="10"/>
+
+            </CollectionView.ItemsLayout>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border Padding="5">
+                        <Grid ColumnDefinitions="Auto, *" ColumnSpacing="10">
+                            <Image Grid.Column="0" HeightRequest="100" WidthRequest="100" Aspect="Fill" Source="{Binding Image}"/>
+                            <Label Grid.Column="1" FontSize="Subtitle" Text="{Binding Title}" VerticalOptions="Center"/>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+</ContentPage>
